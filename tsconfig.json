@@ -37,7 +37,8 @@
     "dist/types/**/*.ts",
     "dist/dev/types/**/*.ts",
     ".next-raghav/types/**/*.ts",
-    ".next-raghav/dev/types/**/*.ts"
+    ".next-raghav/dev/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
