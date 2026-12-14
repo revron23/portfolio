@@ -52,7 +52,7 @@ export default function Home() {
             <div>
               <span>Education</span>
               <strong>{profile.education}</strong>
-              <small>{profile.cgpa}</small>
+              <small>CGPA {profile.cgpa}</small>
             </div>
             <div>
               <span>Current focus</span>
@@ -107,7 +107,7 @@ export default function Home() {
             <p>VIT Bhopal University, 2022-2026</p>
           </div>
           <div>
-            <strong>8.13</strong>
+            <strong>{profile.cgpa}</strong>
             <span>CGPA</span>
           </div>
         </div>
