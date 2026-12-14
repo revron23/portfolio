@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { projects, resumeScreening } from "@/lib/portfolio-data";
+import { projects } from "@/lib/portfolio-data";
 import { ProjectImage, VideoPreview } from "@/components/project-media";
 
 function ProjectLinks({ links }: { links: (typeof projects)[number]["links"] }) {
@@ -94,26 +94,6 @@ export function ProjectShowcase() {
         ))}
       </div>
 
-      <article className="resume-system-card">
-        <div>
-          <span>{resumeScreening.category}</span>
-          <h3>{resumeScreening.title}</h3>
-          <p>{resumeScreening.summary}</p>
-          <div className="chip-row">
-            {resumeScreening.tech.map((tech) => (
-              <span key={tech}>{tech}</span>
-            ))}
-          </div>
-        </div>
-        <div className="resume-metric-grid">
-          {resumeScreening.metrics.map((metric) => (
-            <div key={metric.label}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-            </div>
-          ))}
-        </div>
-      </article>
     </section>
   );
 }
