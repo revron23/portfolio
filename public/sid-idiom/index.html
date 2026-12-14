@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raghav Sharma — ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f1e8d5; --paper2:#f8f2e4; --card:#fffdf7; --ink:#22346b; --ink2:#3c4a76;
+    --coral:#dd7a55; --coral2:#f0b9a3; --olive:#7d8a5c; --line:rgba(34,52,107,.16);
+    --display:'Anton','Arial Narrow',Impact,sans-serif;
+    --sans:'Inter Tight','Carlito','DejaVu Sans',system-ui,sans-serif;
+    --mono:'JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace;
+    --shadow:0 18px 40px rgba(52,42,20,.13), 0 2px 0 rgba(52,42,20,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{width:min(1240px,92vw);margin:0 auto}
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+  .display{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(241,232,213,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .brand .av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper2);display:grid;place-items:center;font-family:var(--display);font-size:13px;letter-spacing:0}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav a{color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 2px}
+  .nav a:hover{color:var(--coral)}
+  .navcta{display:flex;gap:8px}
+  .pill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none}
+  .pill.solid{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+
+  /* ---------- intro ---------- */
+  .intro{position:relative;min-height:100vh;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:30px;padding:96px 0 40px}
+  .intro h1{font-size:clamp(64px,8.6vw,132px)}
+  .intro .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin:18px 0 16px;color:var(--ink2)}
+  .intro p{font-size:17px;line-height:1.55;max-width:34ch;color:var(--ink2)}
+  .intro .cta{display:flex;gap:10px;margin-top:26px}
+  .mini{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;max-width:430px}
+  .mini div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px}
+  .mini span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  .hero-art{position:relative;display:grid;place-items:center;min-height:520px}
+  .plinth{position:absolute;width:min(520px,44vw);aspect-ratio:1.15/1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fdf8ea,#e8dcc2 70%);box-shadow:inset 0 -14px 26px rgba(120,100,60,.14),0 24px 50px rgba(90,74,40,.16)}
+  .hero-shot{position:relative;width:min(430px,40vw);border:7px solid var(--card);border-radius:4px;box-shadow:var(--shadow);transform:rotate(-2deg)}
+  .hero-shot img{display:block;width:100%;height:auto;border-radius:2px}
+  .scrollcue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+  .scrollcue i{display:block;width:1px;height:26px;background:var(--ink);animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+  .cloud{position:absolute;background:#fbf6ea;border-radius:100px;opacity:.85}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fbf6ea;border-radius:50%}
+  .cloud::before{width:56%;height:150%;left:8%;bottom:18%}
+  .cloud::after{width:38%;height:120%;right:12%;bottom:22%}
+  .cloud.a{width:190px;height:52px;top:70px;left:6%}
+  .cloud.b{width:120px;height:38px;top:120px;right:12%}
+  .cloud.c{width:150px;height:44px;top:26px;right:34%}
+  .dash{position:absolute;left:-4%;bottom:8%;width:70%;height:2px;background:repeating-linear-gradient(90deg,var(--coral) 0 14px,transparent 14px 26px);opacity:.5;transform:rotate(-8deg)}
+
+  /* ---------- pinned scene ---------- */
+  .stage{position:relative}
+  .stage{height:170vh}
+  .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;align-items:center}
+  .pin .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+  .stage.right .pin .wrap{grid-template-columns:1fr 1fr}
+  .card{background:var(--card);border-radius:5px;padding:26px 26px 22px;box-shadow:var(--shadow);position:relative;max-width:430px;
+        will-change:transform,opacity}
+  .card::before{content:"";position:absolute;top:-9px;left:34px;width:64px;height:16px;background:var(--coral2);opacity:.85;transform:rotate(-2deg)}
+  .card .num{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+  .card h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,3.2vw,46px);line-height:.94;margin:12px 0 8px}
+  .card .sub{font-size:13.5px;color:var(--ink2);margin-bottom:12px}
+  .card .metric{display:flex;align-items:baseline;gap:10px;margin:10px 0 12px}
+  .card .metric b{font-family:var(--display);font-size:44px;line-height:1;color:var(--coral)}
+  .card .metric span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);max-width:150px;line-height:1.5}
+  .card p{font-size:13.5px;line-height:1.62;color:#4a5064}
+  .card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .card .tags span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:4px 7px;background:#f6efdf}
+  .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper2);background:var(--ink);padding:9px 13px;text-decoration:none}
+  .art{position:relative;display:grid;place-items:center;height:78vh;will-change:transform}
+  .plinth2{position:absolute;width:min(560px,46vw);aspect-ratio:1.12/1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fdf8ea,#e9dcc0 72%);box-shadow:inset 0 -16px 30px rgba(120,100,60,.15),0 26px 54px rgba(90,74,40,.15)}
+  .shot{position:relative;width:min(470px,42vw);border:8px solid var(--card);border-radius:4px;box-shadow:0 22px 44px rgba(52,42,20,.2);will-change:transform}
+
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{position:absolute;left:10px;bottom:-30px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .scenes{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:6px;align-items:center}
+  .scenes b{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:5px 8px;color:var(--ink2);border:1px solid transparent}
+  .scenes b.on{background:var(--ink);color:var(--paper2)}
+
+  /* ---------- sections ---------- */
+  .sec{padding:92px 0}
+  .sechead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:30px}
+  .sechead h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,4.4vw,60px);line-height:.9}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .pcard{background:var(--card);border-radius:5px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .pcard .top{background:#f7f0df;padding:10px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+  .pcard .top img{width:100%;height:150px;object-fit:cover;object-position:left top;border:3px solid #fff;box-shadow:0 6px 14px rgba(52,42,20,.12)}
+  .pcard .body{padding:14px 15px 16px}
+  .pcard .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .pcard h3{font-family:var(--display);text-transform:uppercase;font-size:24px;line-height:.98;margin:8px 0 6px}
+  .pcard .d{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .pcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .pcard .tags span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:3px 6px;border-radius:3px;background:#f6efdf}
+  .pcard .go{margin-top:12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);text-decoration:none}
+
+  .player{display:grid;grid-template-columns:300px 1fr;gap:0;background:var(--card);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}
+  .player .side{background:var(--ink);color:var(--paper2);padding:26px 22px;display:flex;flex-direction:column;justify-content:center}
+  .player .side .av{width:96px;height:96px;border-radius:4px;background:var(--coral);display:grid;place-items:center;font-family:var(--display);font-size:40px;color:var(--ink);margin-bottom:16px}
+  .player .side h3{font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:.94;color:#f8f2e4}
+  .player .side p{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;opacity:.85;line-height:1.8;color:#f8f2e4}
+  .player .main{padding:26px 28px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .facts div{background:#f7f0df;border-left:3px solid var(--coral);padding:9px 12px}
+  .facts span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+  .facts b{font-size:13px;font-weight:600}
+  .player p{font-size:14px;line-height:1.65;color:#444a5e;margin-bottom:10px}
+  .focus{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}
+  .focus ul{list-style:none}
+  .focus li{font-size:12.5px;color:var(--ink2);padding:3px 0}
+  .focus li::before{content:"★";color:var(--coral);margin-right:7px;font-size:10px}
+
+  .quest{background:var(--card);border-radius:5px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px;border-left:4px solid var(--coral2)}
+  .quest .badge{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--coral2);color:var(--ink);padding:4px 8px;margin-bottom:10px}
+  .quest h3{font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:.96}
+  .quest .when{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:6px 0 12px}
+  .quest ul{list-style:none}
+  .quest li{font-size:13px;line-height:1.6;color:#4a5064;padding:4px 0 4px 24px;position:relative}
+  .quest li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:2px}
+  .quest li.done::before{background:var(--ink);border-color:var(--ink)}
+
+  .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .inv .box{background:var(--card);border-radius:5px;box-shadow:var(--shadow);padding:16px 18px}
+  .inv h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+  .inv .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .inv .chips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;border:1px solid var(--line);background:#f6efdf;border-radius:3px;padding:5px 8px}
+
+  .contact{padding:96px 0 40px;text-align:left}
+  .contact h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(48px,7.6vw,110px);line-height:.88}
+  .contact .links{display:flex;gap:34px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:26px;padding-top:16px}
+  .contact .links a{color:var(--ink);text-decoration:none;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:3px}
+  .contact .links small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+  footer{padding:26px 0 40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+  @media (max-width:900px){
+    .intro{grid-template-columns:1fr;min-height:auto;padding-top:86px}
+    .hero-art{min-height:340px}
+    .pin .wrap{grid-template-columns:1fr;gap:10px}
+    .stage{height:150vh}
+    .card{max-width:none}
+    .shot{width:min(330px,74vw)}
+    .plinth2{width:min(360px,80vw)}
+    .grid3,.grid2,.inv{grid-template-columns:1fr}
+    .player{grid-template-columns:1fr}
+    .nav ul{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .scrollcue i{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <div class="brand"><span class="av">RS</span> Raghav Sharma</div>
+  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#stack">Stack</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="navcta"><a class="pill" href="https://www.raghavportfolio.in/Raghav_Sharma_Resume_ATS_2026.pdf" target="_blank" rel="noopener">Résumé</a><a class="pill solid" href="#contact">Say hello</a></div>
+</div></header>
+
+
+<!-- intro -->
+<section class="wrap intro">
+  <div>
+    <h1 class="display">Raghav<br>Sharma</h1>
+    <div class="role">Machine Learning Engineer · AI Engineer · Data Scientist</div>
+    <p>I build evaluated machine learning workflows, from messy data to dashboards people can actually read. Four projects, each with a measured result.</p>
+    <div class="cta"><a class="pill solid" href="#work">Start the tour</a><a class="pill" href="#projects">All projects</a></div>
+    <div class="mini">
+      <div><span>Focus</span><b>Evaluated ML · explainability · dashboards</b></div>
+      <div><span>Education</span><b>B.Tech CSE AI &amp; ML, VIT Bhopal</b></div>
+      <div><span>CGPA</span><b>8.23</b></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="plinth"></div>
+    <div class="dash"></div>
+    <div class="hero-shot"><img src="/projects/churn/churn_home.png" alt="Churn risk dashboard"></div>
+  </div>
+  <div class="scrollcue"><span>Scroll to start</span><i></i></div>
+</section>
+
+<!-- pinned scenes -->
+<div id="work">
+  <section class="stage left" data-scene="1">
+    <div class="pin"><div class="wrap">
+      <div class="card">
+        <div class="num"><span>01 / 04 — 2026</span><span>Predictive ML</span></div>
+        <h2>Customer Churn<br>Risk Scoring</h2>
+        <div class="sub">Risk scores with reasons attached</div>
+        <div class="metric"><b>0.88</b><span>ROC-AUC on held-out data</span></div>
+        <p>10,000 customer records, engineered features, three models compared, a weighted ensemble shipped. SHAP sits behind every score so a retention team can see why.</p>
+        <div class="tags"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>Streamlit</span></div>
+        <a class="go" href="https://github.com/revron23/bank-churn-risk-scoring" target="_blank" rel="noopener">View case study →</a>
+      </div>
+      <div class="art"><div class="plinth2"></div><div class="shot"><img src="/projects/churn/churn_home.png" alt=""><span class="cap">Live dashboard</span></div></div>
+    </div>
+    <div class="scenes"><b class="on">01</b><b>02</b><b>03</b><b>04</b></div>
+    </div>
+  </section>
+
+  <section class="stage right" data-scene="2">
+    <div class="pin"><div class="wrap">
+      <div class="art"><div class="plinth2"></div><div class="shot"><img src="/projects/uac/uac_prediction.png" alt=""><span class="cap">7-day forecast</span></div></div>
+      <div class="card">
+        <div class="num"><span>02 / 04 — 2026</span><span>Forecasting</span></div>
+        <h2>Capacity &amp;<br>Care Load</h2>
+        <div class="sub">Pressure, forecast seven days out</div>
+        <div class="metric"><b>0.8767</b><span>R² · 7-day horizon</span></div>
+        <p>A Random Forest forecast over operational care-flow features, wrapped in a dashboard with KPI monitoring, pressure anomalies, backlog flow and scenario simulation. MAE 27.82, RMSE 33.83.</p>
+        <div class="tags"><span>Random Forest</span><span>Streamlit</span><span>Pandas</span></div>
+        <a class="go" href="https://github.com/revron23/system-capacity-and-care-load-analytics-for-unaccompanied-children" target="_blank" rel="noopener">View case study →</a>
+      </div>
+    </div>
+    <div class="scenes"><b>01</b><b class="on">02</b><b>03</b><b>04</b></div>
+    </div>
+  </section>
+
+  <section class="stage left" data-scene="3">
+    <div class="pin"><div class="wrap">
+      <div class="card">
+        <div class="num"><span>03 / 04 — 2024</span><span>Computer vision</span></div>
+        <h2>Gait Abnormality<br>Detection</h2>
+        <div class="sub">A CNN against four baselines</div>
+        <div class="metric"><b>95.57%</b><span>Accuracy · 0.98 F1</span></div>
+        <p>Ground reaction force gait data under 5-fold validation. The CNN finished 4.6 points ahead of the best classical baseline, logistic regression at 90.95%, and the write-up documents the method and the failures.</p>
+        <div class="tags"><span>TensorFlow</span><span>Keras</span><span>Research</span></div>
+        <a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">View case study →</a>
+      </div>
+      <div class="art"><div class="plinth2"></div><div class="shot"><img src="/projects/gait/gait_training_validation.png" alt=""><span class="cap">Training &amp; validation</span></div></div>
+    </div>
+    <div class="scenes"><b>01</b><b>02</b><b class="on">03</b><b>04</b></div>
+    </div>
+  </section>
+
+  <section class="stage right" data-scene="4">
+    <div class="pin"><div class="wrap">
+      <div class="art"><div class="plinth2"></div><div class="shot"><img src="/projects/bitcoin/bitcoin_symbol_regime_heatmap.png" alt=""><span class="cap">Sentiment regimes</span></div></div>
+      <div class="card">
+        <div class="num"><span>04 / 04 — 2026</span><span>Data analysis</span></div>
+        <h2>Bitcoin Sentiment<br>Study</h2>
+        <div class="sub">Read as risk, not as signal</div>
+        <div class="metric"><b>211K</b><span>Trades analyzed</span></div>
+        <p>211,218 matched trades across 32 accounts, 246 symbols and 480 trading dates, split by sentiment regime, with Mann-Whitney, Welch t and chi-square tests plus HC3 robust OLS.</p>
+        <div class="tags"><span>Statsmodels</span><span>HC3 OLS</span><span>Report</span></div>
+        <a class="go" href="https://github.com/revron23/bitcoin-sentiment-analysis" target="_blank" rel="noopener">Read the report →</a>
+      </div>
+    </div>
+    <div class="scenes"><b>01</b><b>02</b><b>03</b><b class="on">04</b></div>
+    </div>
+  </section>
+</div>
+
+<!-- all projects -->
+<section class="wrap sec" id="projects">
+  <div class="sechead"><h2>All projects</h2><div class="lbl">Four documented · 2024 — 2026</div></div>
+  <div class="grid2">
+    <article class="pcard"><div class="top"><img src="/projects/churn/churn_home.png" alt=""></div>
+      <div class="body"><div class="meta"><span>Main project</span><span>2026</span></div><h3>Churn Risk Scoring</h3>
+      <div class="d">Weighted ensemble over 10,000 records with SHAP explanations and a what-if simulator.</div>
+      <div class="tags"><span>XGBoost</span><span>SHAP</span><span>Streamlit</span></div><a class="go" href="https://github.com/revron23/bank-churn-risk-scoring" target="_blank" rel="noopener">Case study →</a></div></article>
+    <article class="pcard"><div class="top"><img src="/projects/uac/uac_prediction.png" alt=""></div>
+      <div class="body"><div class="meta"><span>Main project</span><span>2026</span></div><h3>Capacity Analytics</h3>
+      <div class="d">Seven-day arrival forecast with KPI monitoring, pressure anomalies and scenario simulation.</div>
+      <div class="tags"><span>Random Forest</span><span>Pandas</span></div><a class="go" href="https://github.com/revron23/system-capacity-and-care-load-analytics-for-unaccompanied-children" target="_blank" rel="noopener">Case study →</a></div></article>
+    <article class="pcard"><div class="top"><img src="/projects/gait/gait_training_validation.png" alt=""></div>
+      <div class="body"><div class="meta"><span>Research</span><span>2024</span></div><h3>Gait CNN</h3>
+      <div class="d">Four models compared under 5-fold validation; the CNN leads at 95.57% and 0.98 F1.</div>
+      <div class="tags"><span>TensorFlow</span><span>Keras</span></div><a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">Case study →</a></div></article>
+    <article class="pcard"><div class="top"><img src="/projects/bitcoin/bitcoin_symbol_regime_heatmap.png" alt=""></div>
+      <div class="body"><div class="meta"><span>Report</span><span>2026</span></div><h3>Bitcoin Sentiment</h3>
+      <div class="d">211,218 trades across sentiment regimes, framed as risk context rather than trading signals.</div>
+      <div class="tags"><span>Statsmodels</span><span>EDA</span></div><a class="go" href="https://github.com/revron23/bitcoin-sentiment-analysis" target="_blank" rel="noopener">Read the report →</a></div></article>
+  </div>
+</section>
+
+<!-- about -->
+<section class="wrap sec" id="about">
+  <div class="sechead"><h2>Player card</h2><div class="lbl">About</div></div>
+  <div class="player">
+    <div class="side"><div class="av">RS</div><h3>Raghav<br>Sharma</h3><p>Machine learning<br>engineer · India</p></div>
+    <div class="main">
+      <div class="facts">
+        <div><span>Training</span><b>B.Tech CSE, AI &amp; ML · VIT Bhopal (2022—2026)</b></div>
+        <div><span>CGPA</span><b>8.23</b></div>
+        <div><span>Toolkit</span><b>Python · Scikit-learn · XGBoost · TensorFlow</b></div>
+        <div><span>Delivery</span><b>Streamlit dashboards · SHAP · reporting</b></div>
+      </div>
+      <p>I work across NLP, predictive modelling, computer vision and analytics dashboards. My strongest projects combine clear problem framing, reproducible modelling, explainability and a UI that helps people understand the output.</p>
+      <p>Every number on this site comes from a repository, a report or a running app. Nothing is rounded up for effect.</p>
+      <div class="focus">
+        <ul><li>Evaluated ML workflows</li><li>Explainability with SHAP</li><li>Forecasting and risk scoring</li></ul>
+        <ul><li>Dashboards people can read</li><li>Reproducible experiments</li><li>Research write-ups</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- experience -->
+<section class="wrap sec" id="experience">
+  <div class="sechead"><h2>Experience</h2><div class="lbl">Two internships · 2026</div></div>
+  <div class="quest">
+    <span class="badge">Internship</span>
+    <h3>AI / ML Intern — Evoastra Ventures</h3>
+    <div class="when">Feb 2026 — Mar 2026 · Remote</div>
+    <ul><li class="done">ML experimentation across 4+ datasets, every run recorded for reproducibility.</li><li class="done">One preprocessing pipeline reused across datasets so results stayed comparable.</li><li class="done">Models evaluated on accuracy, precision, recall and F1.</li></ul>
+  </div>
+  <div class="quest">
+    <span class="badge">Internship</span>
+    <h3>Machine Learning Intern — Unified Mentor</h3>
+    <div class="when">Jan 2026 — May 2026 · Remote</div>
+    <ul><li class="done">ML workflows across 5+ datasets, feature engineering through evaluation.</li><li class="done">10,000+ records analysed across three training rounds to stabilise the model.</li></ul>
+  </div>
+</section>
+
+<!-- stack -->
+<section class="wrap sec" id="stack">
+  <div class="sechead"><h2>Inventory</h2><div class="lbl">18 tools in use</div></div>
+  <div class="inv">
+    <div class="box"><h4>ML &amp; modeling</h4><div class="chips"><span>Classification</span><span>Regression</span><span>Random Forest</span><span>XGBoost</span><span>Cross-validation</span><span>Feature engineering</span></div></div>
+    <div class="box"><h4>Deep learning</h4><div class="chips"><span>CNNs</span><span>TensorFlow</span><span>Keras</span><span>Embeddings</span><span>NLP</span></div></div>
+    <div class="box"><h4>Data &amp; delivery</h4><div class="chips"><span>Python</span><span>Pandas</span><span>NumPy</span><span>EDA</span><span>SHAP</span><span>Streamlit</span></div></div>
+  </div>
+</section>
+
+<!-- contact -->
+<section class="wrap contact" id="contact">
+  <h2>Say hello</h2>
+  <p style="margin-top:16px;font-size:16px;color:var(--ink2);max-width:52ch">Open to AI/ML engineering, machine learning, data science and applied AI roles. Fastest ways to reach me:</p>
+  <div class="links">
+    <a href="mailto:raghav140476@gmail.com"><small>Email</small>raghav140476@gmail.com</a>
+    <a href="tel:+919079211233"><small>Phone</small>+91 9079211233</a>
+    <a href="https://www.linkedin.com/in/revron23" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/revron23</a>
+    <a href="https://github.com/revron23" target="_blank" rel="noopener"><small>GitHub</small>github.com/revron23</a>
+    <a href="https://www.raghavportfolio.in/Raghav_Sharma_Resume_ATS_2026.pdf" target="_blank" rel="noopener"><small>Résumé</small>Raghav_Sharma_Resume_ATS_2026.pdf</a>
+  </div>
+</section>
+
+<footer class="wrap"><span>Raghav Sharma · ML Engineer</span><span>Built 2026</span></footer>
+
+<script>
+(function(){
+  var stages=[].slice.call(document.querySelectorAll('.stage'));
+  var navLinks=[].slice.call(document.querySelectorAll('.nav a'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking=false;
+
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+
+  function update(){
+    var vh=window.innerHeight, y=window.scrollY;
+    stages.forEach(function(st){
+      var r=st.getBoundingClientRect();
+      var top=r.top+y, h=st.offsetHeight-vh;
+      var p=clamp((y-top)/h,0,1);
+      paint(st,p);
+      var idx=[].indexOf.call(stages,st);
+      st.querySelectorAll('.scenes b').forEach(function(b,j){ b.classList.toggle('on', j===idx); });
+    });
+    ticking=false;
+  }
+
+  function paint(st,p){
+    var left=st.classList.contains('left');
+    var enter=clamp(p/0.22,0,1), exit=clamp((p-0.72)/0.24,0,1);
+    var o=(1-exit)*(enter>0?1:0);
+    var x=(1-enter)*46 + exit*(left?46:-46);
+    var card=st.querySelector('.card'), shot=st.querySelector('.shot');
+    if(card){ card.style.opacity=o; card.style.transform='translate3d('+(left?-x:x).toFixed(2)+'px,0,0)'; }
+    var art=st.querySelector('.art');
+    if(art){ art.style.transform='translate3d('+(exit*(left?-300:300)).toFixed(1)+'px,0,0)'; }
+    if(shot){ shot.style.transform='scale('+(1+p*0.16).toFixed(4)+') rotate('+(left?-1.5:1.5)+'deg) translate3d(0,'+(p*-26).toFixed(2)+'px,0)'; }
+  }
+
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+  window.__paint=paint;
+
+  // keyboard: jump between beats with arrows
+  var anchors=[document.querySelector('.intro')].concat(stages).concat([document.querySelector('#projects')]);
+  window.addEventListener('keydown',function(e){
+    if(reduce) return;
+    var idx=0, best=1e9;
+    anchors.forEach(function(a,i){ var d=Math.abs(a.getBoundingClientRect().top); if(d<best){best=d;idx=i;} });
+    if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); var t=anchors[Math.min(idx+1,anchors.length-1)]; window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:'smooth'}); }
+    if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); var t2=anchors[Math.max(idx-1,0)]; window.scrollTo({top:t2.getBoundingClientRect().top+window.scrollY,behavior:'smooth'}); }
+  });
+})();
+</script>
+</body>
+</html>
