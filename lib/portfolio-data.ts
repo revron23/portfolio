@@ -46,17 +46,17 @@ export const profile = {
   summary:
     "I build evaluated machine learning workflows from messy data to usable dashboards, explainable results, and recruiter-ready case studies.",
   education: "B.Tech CSE AI & ML, VIT Bhopal University, 2022-2026",
-  cgpa: "CGPA 8.13",
+  cgpa: "8.23",
   email: "raghav140476@gmail.com",
   phoneDisplay: "+91 9079211233",
   phoneHref: "tel:+919079211233",
   linkedin: "https://www.linkedin.com/in/revron23/",
   github: "https://github.com/revron23",
-  resume: "/RaghavResume.pdf",
+  resume: "/Raghav_Sharma_Resume_ATS_2026.pdf",
 };
 
 export const heroStats: ProjectMetric[] = [
-  { value: "6+", label: "ML systems built" },
+  { value: "4", label: "documented ML projects" },
   { value: "10K+", label: "records analyzed" },
   { value: "95.57%", label: "best CNN accuracy" },
   { value: "0.88", label: "churn ROC-AUC" },
@@ -96,11 +96,11 @@ export const skillGroups = [
   },
   {
     title: "Deep Learning",
-    items: ["CNNs", "Transformers", "TensorFlow", "PyTorch", "Embeddings", "NLP"],
+    items: ["CNNs", "TensorFlow", "Embeddings", "NLP"],
   },
   {
     title: "Data & Delivery",
-    items: ["Python", "SQL", "Pandas", "NumPy", "EDA", "SHAP", "Streamlit", "REST APIs", "Docker", "AWS"],
+    items: ["Python", "Pandas", "NumPy", "EDA", "SHAP", "Streamlit"],
   },
 ];
 
@@ -212,7 +212,7 @@ export const projects: ProjectCase[] = [
     shortTitle: "Gait CNN Detection",
     category: "Computer Vision / Deep Learning",
     status: "Research project",
-    year: "2026",
+    year: "2024",
     role: "CNN architecture, model comparison, validation analysis, research write-up",
     summary:
       "A research-focused CNN classification project for detecting gait abnormalities from ground reaction force based gait data.",
@@ -225,9 +225,9 @@ export const projects: ProjectCase[] = [
     primaryMetric: { value: "95.57%", label: "CNN accuracy" },
     metrics: [
       { value: "5-fold", label: "cross-validation" },
-      { value: "0.96", label: "F1-score" },
-      { value: "18-22%", label: "baseline improvement" },
-      { value: "1,200+", label: "samples" },
+      { value: "0.98", label: "F1-score" },
+      { value: "+4.6 pts", label: "over best baseline" },
+      { value: "4 models", label: "compared" },
     ],
     tech: ["Python", "TensorFlow", "Keras", "Scikit-learn", "CNN", "Matplotlib"],
     workflow: ["Gait samples", "CNN blocks", "Feature maps", "Validation", "Classification"],
@@ -276,7 +276,7 @@ export const projects: ProjectCase[] = [
     metrics: [
       { value: "32", label: "accounts" },
       { value: "246", label: "symbols" },
-      { value: "479", label: "trading dates" },
+      { value: "480", label: "trading dates" },
       { value: "HC3", label: "robust OLS" },
     ],
     tech: ["Python", "Pandas", "Statsmodels", "Matplotlib", "EDA", "Regression"],
@@ -309,20 +309,6 @@ export const projects: ProjectCase[] = [
   },
 ];
 
-export const resumeScreening = {
-  title: "AI Resume Screening System",
-  category: "NLP / Ranking System",
-  summary:
-    "An NLP ranking workflow that parses resumes, creates embeddings, and ranks candidates against job requirements.",
-  metrics: [
-    { value: "47%", label: "matching accuracy lift" },
-    { value: "5,000+", label: "resumes processed" },
-    { value: "8 min", label: "screening time from 3 hours" },
-    { value: "1,200+/day", label: "requests supported" },
-  ],
-  tech: ["Python", "NLP", "TensorFlow", "Embeddings"],
-};
-
 export const jarvisTeaser = {
   title: "JARVIS AI Assistant",
   status: "In active development",
@@ -334,6 +320,5 @@ export const jarvisTeaser = {
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
-
 
 
